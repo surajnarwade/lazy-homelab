@@ -1,0 +1,16 @@
+services:
+  code-server:
+    image: codercom/code-server:latest
+    container_name: code-server
+    init: true
+    stdin_open: true
+    tty: true
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      DOCKER_USER: "${USER}"
+    ports:
+      - "31000:8080"
+    volumes:
+      - "${HOME}/.local:/home/coder/.local"
+      - "${HOME}/.config:/home/coder/.config"
+      - "${HOME}/experiments:/home/coder/project"
